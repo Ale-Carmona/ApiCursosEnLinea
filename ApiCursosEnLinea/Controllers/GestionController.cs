@@ -7,6 +7,8 @@ namespace ApiCursosEnLinea.Controllers
     [ApiController]
     public class GestionController : Controller
     {
+
+        #region-->lista de cursos
         private static List<Models.GestionModel> cursos = new List<Models.GestionModel>()
         {
              new Models.GestionModel ()
@@ -40,13 +42,19 @@ namespace ApiCursosEnLinea.Controllers
                 DuracionHoras = 20, Nivel = "Intermedio", Costo = 900.00m, CupoDisponible = 40
             }
         };
+        #endregion
 
+
+        #region-->get
         [HttpGet]
         public IActionResult GetGEstion()
         {
             return Ok(cursos);
         }
+        #endregion
 
+
+        #region-->get by id
         [HttpGet("{id}")]
         public IActionResult GetById(int id)
         {
@@ -54,20 +62,25 @@ namespace ApiCursosEnLinea.Controllers
             if (curso == null) return NotFound();
             return Ok(curso);
         }
+        #endregion
 
+
+        #region-->post
         [HttpPost]
         public IActionResult PostGestion([FromBody] Models.GestionModel nuevoCurso)
         {
             if (nuevoCurso == null)
                 return BadRequest(new { mensaje = "Datos inválidos" });
 
-            // Asignar Id automáticamente
             nuevoCurso.Id = cursos.Count > 0 ? cursos.Max(c => c.Id) + 1 : 1;
             cursos.Add(nuevoCurso);
 
             return CreatedAtAction(nameof(GetById), new { id = nuevoCurso.Id }, nuevoCurso);
         }
+        #endregion
 
+
+        #region-->put
         [HttpPut("{id}")]
         public IActionResult PutGestion(int id, [FromBody] Models.GestionModel cursoActualizado)
         {
@@ -84,8 +97,10 @@ namespace ApiCursosEnLinea.Controllers
 
             return Ok(new { mensaje = "Curso actualizado correctamente", curso });
         }
+        #endregion
 
 
+        #region-->delete
         [HttpDelete("{id}")]
         public IActionResult DeleteGestion(int id)
         {
@@ -96,5 +111,6 @@ namespace ApiCursosEnLinea.Controllers
             cursos.Remove(curso);
             return Ok(new { mensaje = "Curso eliminado correctamente" });
         }
+        #endregion
     }
 }
